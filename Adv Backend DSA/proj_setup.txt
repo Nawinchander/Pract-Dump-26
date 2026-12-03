@@ -265,7 +265,7 @@ Service integration tests
 HTTP API tests
         ↓
 MySQL tests
-        ↓
+        ↓ 
 MongoDB tests
         ↓
 E2E tests
