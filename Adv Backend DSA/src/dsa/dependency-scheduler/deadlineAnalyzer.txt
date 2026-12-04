@@ -1,4 +1,5 @@
 Objective
+
 Imagine you have 5 tasks, each with a duration and a deadline. You have limited time, so you want to complete the maximum possible number of tasks before their deadlines.
 
 We'll use a greedy algorithm with a Max Heap.
