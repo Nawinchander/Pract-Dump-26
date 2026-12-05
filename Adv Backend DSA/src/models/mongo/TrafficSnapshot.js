@@ -1,7 +1,6 @@
 const mongoose = require("mongoose");
 
-const trafficSnapshotSchema =
-    new mongoose.Schema({
+const trafficSnapshotSchema = new mongoose.Schema({
         source: {
             type: String,
             required: true
@@ -24,18 +23,13 @@ const trafficSnapshotSchema =
         }
     });
 
-module.exports =
-    mongoose.model(
-        "TrafficSnapshot",
-        trafficSnapshotSchema
-    );
+module.exports = mongoose.model("TrafficSnapshot",trafficSnapshotSchema);
 
 
 
 const mongoose = require("mongoose");
 
-const trafficSnapshotSchema =
-    new mongoose.Schema({
+const trafficSnapshotSchema = new mongoose.Schema({
         source: {
             type: String,
             required: true
@@ -58,11 +52,7 @@ const trafficSnapshotSchema =
         }
     });
 
-module.exports =
-    mongoose.model(
-        "TrafficSnapshot",
-        trafficSnapshotSchema
-    );
+module.exports = mongoose.model("TrafficSnapshot",trafficSnapshotSchema);
 
 
 

@@ -1,6 +1,4 @@
 
-
-
 function criticalPath(tasks, dependencies) {
 
     const graph = new Map();
