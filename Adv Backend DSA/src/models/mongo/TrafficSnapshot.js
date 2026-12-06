@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-const trafficSnapshotSchema = new mongoose.Schema({
+var trafficSnapshotSchema = new mongoose.Schema({
         source: {
             type: String,
             required: true
@@ -29,7 +29,7 @@ module.exports = mongoose.model("TrafficSnapshot",trafficSnapshotSchema);
 
 const mongoose = require("mongoose");
 
-const trafficSnapshotSchema = new mongoose.Schema({
+var trafficSnapshotSchema = new mongoose.Schema({
         source: {
             type: String,
             required: true

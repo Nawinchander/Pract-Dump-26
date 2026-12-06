@@ -19,9 +19,7 @@ async function saveRouteSearch(data) {
     return result.insertId;
 }
 
-module.exports = {
-    saveRouteSearch
-};
+module.exports = { saveRouteSearch };
 
 
 
