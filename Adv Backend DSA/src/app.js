@@ -1,10 +1,8 @@
 const express = require("express");
 
-const routeRoutes =
-    require("./routes/route.routes");
+const routeRoutes = require("./routes/route.routes");
 
-const schedulerRoutes =
-    require("./routes/scheduler.routes");
+const schedulerRoutes = require("./routes/scheduler.routes");
 
 const app = express();
 
