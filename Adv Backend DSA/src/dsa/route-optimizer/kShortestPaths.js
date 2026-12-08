@@ -18,30 +18,16 @@ function removeEdge(graph, source, destination) {
     return removed;
 }
 
-function restoreEdge(
-    graph,
-    source,
-    edge
-) {
+function restoreEdge(graph, source, edge) {
     graph
         .getNeighbors(source)
         .push(edge);
 }
 
-function findKShortestPaths(
-    graph,
-    source,
-    destination,
-    k
-) {
+function findKShortestPaths( graph, source, destination, ) {
     const results = [];
 
-    const firstPath =
-        dijkstra(
-            graph,
-            source,
-            destination
-        );
+    const firstPath = dijkstra( graph, source, destination);
 
     if (!firstPath) {
         return [];
