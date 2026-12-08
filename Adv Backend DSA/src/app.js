@@ -14,15 +14,9 @@ app.get("/health", (req, res) => {
     });
 });
 
-app.use(
-    "/api/routes",
-    routeRoutes
-);
+app.use("/api/routes", routeRoutes);
 
-app.use(
-    "/api/scheduler",
-    schedulerRoutes
-);
+app.use( "/api/scheduler", schedulerRoutes);
 
 app.use((error, req, res, next) => {
 

@@ -1,6 +1,4 @@
-const {
-  getExecutionOrder
-} = require("../dsa/dependency-scheduler/taskExecutionOrder");
+const {getExecutionOrder} = require("../dsa/dependency-scheduler/taskExecutionOrder");
 
 async function calculateExecutionOrder(data) {
   return {
