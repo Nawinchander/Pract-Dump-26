@@ -64,25 +64,17 @@ function findKShortestPaths( graph, source, destination, ) {
 
             const alternative = dijkstra( graph, spurNode,destination);
 
-            restoreEdge(
-                graph,
-                spurNode,
-                removedEdge
-            );
+            restoreEdge( graph, spurNode, removedEdge);
 
             if (!alternative) {
                 continue;
             }
 
             const rootPath =
-                previous.path.slice(
-                    0,
-                    i + 1
-                );
+                previous.path.slice( 0, i + 1 );
 
             const combinedPath = [
-                ...rootPath,
-                ...alternative.path.slice(1)
+                ...rootPath, ...alternative.path.slice(1)
             ];
 
             const candidate = {
