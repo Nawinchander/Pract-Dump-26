@@ -56,23 +56,13 @@ function findKShortestPaths( graph, source, destination, ) {
             const nextNode =
                 previous.path[i + 1];
 
-            const removedEdge =
-                removeEdge(
-                    graph,
-                    spurNode,
-                    nextNode
-                );
+            const removedEdge = removeEdge( graph,spurNode,nextNode);
 
             if (!removedEdge) {
                 continue;
             }
 
-            const alternative =
-                dijkstra(
-                    graph,
-                    spurNode,
-                    destination
-                );
+            const alternative = dijkstra( graph, spurNode,destination);
 
             restoreEdge(
                 graph,
@@ -123,10 +113,7 @@ function findKShortestPaths( graph, source, destination, ) {
     return results;
 }
 
-function calculatePathDistance(
-    graph,
-    path
-) {
+function calculatePathDistance(graph,path) {
     let total = 0;
 
     for (
