@@ -1,16 +1,11 @@
 /// tests/api/dependency-impact.api.test.js
 
 
-const request =
-    require("supertest");
+const request = require("supertest");
 
-const app =
-    require("../../src/app");
+const app = require("../../src/app");
 
-describe(
-    "Dependency Impact API",
-    () => {
-
+describe( "Dependency Impact API", () => {
         test(
             "should return affected tasks",
             async () => {
