@@ -10,7 +10,7 @@ function minimumSpanningNetwork(nodes, edges) {
   if (!Array.isArray(nodes) || !Array.isArray(edges)) {
     throw new Error("nodes and edges must be arrays");
   }
-
+ 
   if (new Set(nodes).size !== nodes.length) {
     throw new Error("Node IDs must be unique");
   }

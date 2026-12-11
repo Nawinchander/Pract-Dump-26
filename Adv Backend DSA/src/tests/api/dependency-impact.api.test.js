@@ -10,15 +10,7 @@ describe( "Dependency Impact API", () => {
             "should return affected tasks",
             async () => {
 
-                const response =
-                    await request(app)
-                        .post(
-                            "/api/scheduler/dependency-impact"
-                        )
-                        .send({
-
-                            taskId: "A",
-
+                const response = await request(app).post("/api/scheduler/dependency-impact").send({ taskId: "A",
                             tasks: [
                                 {
                                     id: "A",
@@ -57,19 +49,9 @@ describe( "Dependency Impact API", () => {
                                 }
                             ]
                         });
-
-                expect(
-                    response.statusCode
-                ).toBe(200);
-
-                expect(
-                    response.body.success
-                ).toBe(true);
-
-                expect(
-                    response.body.data
-                        .affectedCount
-                ).toBe(3);
+                expect(response.statusCode).toBe(200);
+                expect(response.body.success).toBe(true);
+                expect(response.body.data.affectedCount).toBe(3);
             }
         );
     }
