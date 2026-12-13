@@ -1,25 +1,13 @@
 
-const request =
-    require("supertest");
+const request = require("supertest");
 
-const app =
-    require("../../src/app");
+const app = require("../../src/app");
 
-describe("Route API", () => {
-
-    test(
+describe("Route API", () => { test(
         "POST /api/routes/shortest",
-        async () => {
-
-            const response =
-                await request(app)
-                    .post(
-                        "/api/routes/shortest"
-                    )
-                    .send({
-                        source: "A",
-                        destination: "D",
-
+        async () => { const response = await request(app)
+                    .post("/api/routes/shortest")
+                    .send({ source: "A", destination: "D",
                         edges: [
                             {
                                 source: "A",
@@ -43,17 +31,9 @@ describe("Route API", () => {
                             }
                         ]
                     });
-
-            expect(response.statusCode)
-                .toBe(200);
-
-            expect(
-                response.body.success
-            ).toBe(true);
-
-            expect(
-                response.body.data.distance
-            ).toBe(8);
+            expect(response.statusCode).toBe(200);
+            expect(response.body.success).toBe(true);
+            expect(response.body.data.distance).toBe(8);
         }
     );
 
