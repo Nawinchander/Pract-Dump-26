@@ -9,34 +9,16 @@ describe("Route API", () => { test(
                     .post("/api/routes/shortest")
                     .send({ source: "A", destination: "D",
                         edges: [
-                            {
-                                source: "A",
-                                destination: "B",
-                                weight: 4
-                            },
-                            {
-                                source: "A",
-                                destination: "C",
-                                weight: 2
-                            },
-                            {
-                                source: "C",
-                                destination: "B",
-                                weight: 1
-                            },
-                            {
-                                source: "B",
-                                destination: "D",
-                                weight: 5
-                            }
-                        ]
-                    });
+                            { source: "A", destination: "B", weight: 4 },
+                            { source: "A", destination: "C", weight: 2 },
+                            { source: "C", destination: "B", weight: 1 },
+                            { source: "B", destination: "D", weight: 5 }
+                        ] });
             expect(response.statusCode).toBe(200);
             expect(response.body.success).toBe(true);
             expect(response.body.data.distance).toBe(8);
         }
     );
-
 });
 
 

@@ -3,6 +3,7 @@ const app = require("../../src/app");
 
 describe("POST /api/routes/minimum-spanning-network", () => {
   test("returns the minimum spanning network", async () => {
+
     const response = await request(app)
       .post("/api/routes/minimum-spanning-network")
       .send({
@@ -13,7 +14,7 @@ describe("POST /api/routes/minimum-spanning-network", () => {
           { source: "B", destination: "C", weight: 1 }
         ]
       });
-
+      
     expect(response.status).toBe(200);
     expect(response.body.success).toBe(true);
     expect(response.body.data.totalCost).toBe(4);
