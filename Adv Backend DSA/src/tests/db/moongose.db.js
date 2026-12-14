@@ -1,27 +1,16 @@
 const mongoose = require("mongoose");
-const {
-    MongoMemoryServer
-} = require("mongodb-memory-server");
+const { MongoMemoryServer } = require("mongodb-memory-server");
 
-const TrafficSnapshot =
-    require("../../src/models/mongo/TrafficSnapshot");
+const TrafficSnapshot = require("../../src/models/mongo/TrafficSnapshot");
 
 let mongoServer;
 
-beforeAll(async () => {
+beforeAll(async () => { mongoServer = await MongoMemoryServer.create();
 
-    mongoServer =
-        await MongoMemoryServer.create();
-
-    await mongoose.connect(
-        mongoServer.getUri()
-    );
+    await mongoose.connect( mongoServer.getUri());
 });
 
-afterEach(async () => {
-
-    await TrafficSnapshot.deleteMany({});
-});
+afterEach(async () => { await TrafficSnapshot.deleteMany({});});
 
 afterAll(async () => {
 
@@ -39,14 +28,11 @@ test("should save traffic snapshot", async () => {
             trafficMultiplier: 1.5
         });
 
-    expect(
-        snapshot.source
-    ).toBe("A");
+    expect(snapshot.source).toBe("A");
 
-    expect(
-        snapshot.trafficMultiplier
-    ).toBe(1.5);
+    expect(snapshot.trafficMultiplier).toBe(1.5);
 });
+
 
 
 
