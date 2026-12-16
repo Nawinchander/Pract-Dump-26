@@ -1,42 +1,17 @@
-const {
-    prioritizeTasks
-} = require(
-    "../../src/services/scheduler.service"
-);
+const {prioritizeTasks} = require("../../src/services/scheduler.service");
 
-describe(
-    "Task Priority Integration",
-    () => {
+describe("Task Priority Integration",() => {
 
-        test(
-            "should prioritize tasks",
+        test("should prioritize tasks",
             async () => {
-
-                const result =
-                    await prioritizeTasks([
-                        {
-                            id: "A",
-                            priority: 3
-                        },
-                        {
-                            id: "B",
-                            priority: 9
-                        },
-                        {
-                            id: "C",
-                            priority: 5
-                        }
+                const result = await prioritizeTasks([
+                        { id: "A", priority: 3 },
+                        { id: "B", priority: 9 },
+                        { id: "C", priority: 5 }
                     ]);
 
-                expect(
-                    result.map(
-                        task => task.id
-                    )
-                ).toEqual([
-                    "B",
-                    "C",
-                    "A"
-                ]);
+                expect(result.map(task => task.id))
+                .toEqual([ "B", "C", "A"]);
             }
         );
     }
