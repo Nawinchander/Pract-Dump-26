@@ -1,30 +1,15 @@
 
-
-
-const criticalPath =
-    require("../../src/dsa/scheduler/criticalPath");
+const criticalPath = require("../../src/dsa/scheduler/criticalPath");
 
 describe("Critical Path", () => {
 
     test("should calculate critical path", () => {
 
         const tasks = [
-            {
-                id: "A",
-                duration: 3
-            },
-            {
-                id: "B",
-                duration: 5
-            },
-            {
-                id: "C",
-                duration: 2
-            },
-            {
-                id: "D",
-                duration: 4
-            }
+            { id: "A", duration: 3 },
+            { id: "B", duration: 5 },
+            { id: "C", duration: 2 },
+            { id: "D", duration: 4 }
         ];
 
         const dependencies = [
@@ -46,23 +31,10 @@ describe("Critical Path", () => {
             }
         ];
 
-        const result =
-            criticalPath(
-                tasks,
-                dependencies
-            );
+        const result = criticalPath( tasks, dependencies);
 
-        expect(
-            result.completionTime
-        ).toBe(12);
-
-        expect(
-            result.criticalPath
-        ).toEqual([
-            "A",
-            "B",
-            "D"
-        ]);
+        expect( result.completionTime ).toBe(12);
+        expect( result.criticalPath ).toEqual(["A", "B", "D" ]);
     });
 
 });
