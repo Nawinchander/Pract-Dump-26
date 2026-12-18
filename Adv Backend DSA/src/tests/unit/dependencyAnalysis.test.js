@@ -26,50 +26,18 @@ describe( "Dependency Impact Analysis", () => {
             }
         );
 
-        test(
-            "should return no affected tasks",
-            () => {
+        test( "should return no affected tasks", () => {
 
-                const tasks = [
-                    { id: "A" },
-                    { id: "B" }
-                ];
+                const tasks = [{ id: "A" },{ id: "B" }];
+                const dependencies = [{from: "A",to: "B"}];
+                const result = findDependencyImpact(tasks, dependencies, "B");
+                expect(result.affectedCount).toBe(0);}
+            );
 
-                const dependencies = [
-                    {
-                        from: "A",
-                        to: "B"
-                    }
-                ];
-
-                const result =
-                    findDependencyImpact(
-                        tasks,
-                        dependencies,
-                        "B"
-                    );
-
-                expect(
-                    result.affectedCount
-                ).toBe(0);
-            }
-        );
-
-        test(
-            "should throw for unknown task",
-            () => {
-
+        test("should throw for unknown task", () => {
                 expect(() => {
-
-                    findDependencyImpact(
-                        [],
-                        [],
-                        "UNKNOWN"
-                    );
-
-                }).toThrow(
-                    "Task not found"
-                );
+                    findDependencyImpact( [], [], "UNKNOWN");
+                }).toThrow( "Task not found" );
             }
         );
     }

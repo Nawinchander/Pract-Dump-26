@@ -1,8 +1,6 @@
-const Graph =
-    require("../../src/dsa/graph/Graph");
+const Graph = require("../../src/dsa/graph/Graph");
 
-const dijkstra =
-    require("../../src/dsa/graph/dijkstra");
+const dijkstra = require("../../src/dsa/graph/dijkstra");
 
 describe("Dijkstra", () => {
 
@@ -15,40 +13,19 @@ describe("Dijkstra", () => {
         graph.addEdge("C", "B", 1);
         graph.addEdge("B", "D", 5);
 
-        const result =
-            dijkstra(
-                graph,
-                "A",
-                "D"
-            );
+        const result = dijkstra( graph, "A", "D" );
 
-        expect(result.distance)
-            .toBe(8);
-
-        expect(result.path)
-            .toEqual([
-                "A",
-                "C",
-                "B",
-                "D"
-            ]);
+        expect(result.distance).toBe(8);
+        expect(result.path).toEqual(["A", "C", "B", "D" ]);
     });
 
     test("should return null when destination unreachable", () => {
 
         const graph = new Graph();
-
         graph.addEdge("A", "B", 2);
 
-        const result =
-            dijkstra(
-                graph,
-                "A",
-                "Z"
-            );
-
-        expect(result)
-            .toBeNull();
+        const result = dijkstra( graph, "A", "Z");
+        expect(result).toBeNull();
     });
 
 });
