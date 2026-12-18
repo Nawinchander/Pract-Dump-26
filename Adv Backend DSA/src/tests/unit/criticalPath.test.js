@@ -13,22 +13,10 @@ describe("Critical Path", () => {
         ];
 
         const dependencies = [
-            {
-                from: "A",
-                to: "B"
-            },
-            {
-                from: "A",
-                to: "C"
-            },
-            {
-                from: "B",
-                to: "D"
-            },
-            {
-                from: "C",
-                to: "D"
-            }
+            { from: "A", to: "B" },
+            { from: "A", to: "C" },
+            { from: "B", to: "D" },
+            { from: "C", to: "D" }
         ];
 
         const result = criticalPath( tasks, dependencies);

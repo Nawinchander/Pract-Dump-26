@@ -1,6 +1,4 @@
-const {
-  analyzeDeadlines
-} = require("../../src/dsa/dependency-scheduler/deadlineAnalyzer");
+const { analyzeDeadlines } = require("../../src/dsa/dependency-scheduler/deadlineAnalyzer");
 
 describe("Task Deadline Analyzer", () => {
   test("maximizes the number of tasks completed on time", () => {
