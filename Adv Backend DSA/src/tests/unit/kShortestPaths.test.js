@@ -1,30 +1,14 @@
-const Graph =
-    require(
-        "../../src/dsa/route-optimizer/Graph"
-    );
+const Graph  = require("../../src/dsa/route-optimizer/Graph");
 
-const findKShortestPaths =
-    require(
-        "../../src/dsa/route-optimizer/kShortestPaths"
-    );
+const findKShortestPaths = require("../../src/dsa/route-optimizer/kShortestPaths");
 
-describe(
-    "K Shortest Paths",
-    () => {
+describe( "K Shortest Paths", () => {
 
-        test(
-            "should return alternative routes",
-            () => {
+        test("should return alternative routes", () => {
 
-                const graph =
-                    new Graph();
+                const graph = new Graph();
 
-                graph.addEdge(
-                    "A",
-                    "B",
-                    4
-                );
-
+                graph.addEdge("A","B",4);
                 graph.addEdge(
                     "A",
                     "C",
@@ -56,40 +40,17 @@ describe(
                         "D",
                         3
                     );
-
-                expect(
-                    result.length
-                ).toBeGreaterThan(0);
-
-                expect(
-                    result[0].distance
-                ).toBe(8);
+                expect(result.length).toBeGreaterThan(0);
+                expect(result[0].distance).toBe(8);
             }
         );
 
-        test(
-            "should return empty array when no route exists",
-            () => {
+        test("should return empty array when no route exists", () => {
+                const graph = new Graph();
+                graph.addEdge("A","B",5);
 
-                const graph =
-                    new Graph();
-
-                graph.addEdge(
-                    "A",
-                    "B",
-                    5
-                );
-
-                const result =
-                    findKShortestPaths(
-                        graph,
-                        "A",
-                        "Z",
-                        3
-                    );
-
-                expect(result)
-                    .toEqual([]);
+                const result = findKShortestPaths(graph, "A","Z",3);
+                expect(result).toEqual([]);
             }
         );
     }
