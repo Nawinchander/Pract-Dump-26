@@ -1,10 +1,7 @@
 
-const {
-  findReliablePath
-} = require("../../src/dsa/route-optimizer/reliablePath");
+const {findReliablePath} = require("../../src/dsa/route-optimizer/reliablePath");
 
-describe("Reliable path", () => {
-  const nodes = ["A", "B", "C", "D"];
+describe("Reliable path", () => {const nodes = ["A", "B", "C", "D"];
 
   test("finds the route with highest reliability", () => {
     const result = findReliablePath(nodes, [

@@ -1,6 +1,4 @@
-const {
-  allocateResources
-} = require("../../src/dsa/dependency-scheduler/resourceAllocator");
+const {allocateResources} = require("../../src/dsa/dependency-scheduler/resourceAllocator");
 
 describe("Resource allocation", () => {
   test("assigns jobs to available workers", () => {
@@ -28,5 +26,7 @@ describe("Resource allocation", () => {
     ], 1)).toThrow("duration");
   });
 });
+
+
 
 

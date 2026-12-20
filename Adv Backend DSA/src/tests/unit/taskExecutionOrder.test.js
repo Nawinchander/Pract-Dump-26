@@ -1,7 +1,5 @@
 
-const {
-  getExecutionOrder
-} = require("../../src/dsa/dependency-scheduler/taskExecutionOrder");
+const {getExecutionOrder} = require("../../src/dsa/dependency-scheduler/taskExecutionOrder");
 
 describe("Task execution order", () => {
   const tasks = [{ id: "A" }, { id: "B" }, { id: "C" }];
