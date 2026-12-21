@@ -1,42 +1,19 @@
-
-
-const topologicalSort =
-    require("../../src/dsa/scheduler/topologicalSort");
+const topologicalSort = require("../../src/dsa/scheduler/topologicalSort");
 
 describe("Topological Sort", () => {
 
     test("should generate valid order", () => {
 
-        const tasks = [
-            { id: "A" },
-            { id: "B" },
-            { id: "C" }
-        ];
+        const tasks = [ { id: "A" }, { id: "B" }, { id: "C" } ];
 
         const dependencies = [
-            {
-                from: "A",
-                to: "B"
-            },
-            {
-                from: "B",
-                to: "C"
-            }
+            { from: "A", to: "B"},
+            { from: "B", to: "C"}
         ];
 
-        const result =
-            topologicalSort(
-                tasks,
-                dependencies
-            );
-
-        expect(result)
-            .toEqual([
-                "A",
-                "B",
-                "C"
-            ]);
-    });
+        const result = topologicalSort(tasks,dependencies);
+        expect(result).toEqual(["A", "B", "C"]);
+            });
 
     test("should detect cycle", () => {
 
@@ -46,27 +23,16 @@ describe("Topological Sort", () => {
         ];
 
         const dependencies = [
-            {
-                from: "A",
-                to: "B"
-            },
-            {
-                from: "B",
-                to: "A"
-            }
+            {from: "A",to: "B"},
+            {from: "B", to: "A"}
         ];
 
-        expect(() => {
-            topologicalSort(
-                tasks,
-                dependencies
-            );
-        }).toThrow(
-            "Dependency cycle detected"
-        );
+        expect(() => {topologicalSort(tasks,dependencies)
+        }).toThrow("Dependency cycle detected");
     });
 
 });
+
 
 
 
