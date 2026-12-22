@@ -44,10 +44,7 @@ function shortestPath(graph, source, target) {
 
         previous[neighbor] = currentNode;
 
-        heap.push([
-          newDistance,
-          neighbor
-        ]);
+        heap.push([ newDistance, neighbor ]);
       }
     }
   }

@@ -1,14 +1,8 @@
-const {
-  shortestPath
-} = require("../services/path.service");
+const { shortestPath } = require("../services/path.service");
 
 function findShortestPath(req, res) {
   try {
-    const {
-      graph,
-      source,
-      target
-    } = req.body;
+    const { graph, source, target } = req.body;
 
     // Validate input
     if (!graph || !source || !target) {
@@ -24,11 +18,7 @@ function findShortestPath(req, res) {
       });
     }
 
-    const result = shortestPath(
-      graph,
-      source,
-      target
-    );
+    const result = shortestPath(graph, source, target );
 
     return res.json(result);
 
@@ -39,8 +29,6 @@ function findShortestPath(req, res) {
   }
 }
 
-module.exports = {
-  findShortestPath
-};
+module.exports = { findShortestPath };
 
 
