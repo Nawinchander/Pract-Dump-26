@@ -1,7 +1,4 @@
-const {
-  UnionFind,
-  analyzeConnectivity
-} = require("../../src/dsa/route-optimizer/unionFind");
+const { UnionFind, analyzeConnectivity } = require("../../src/dsa/route-optimizer/unionFind");
 
 describe("UnionFind", () => {
   test("merges connected nodes", () => {

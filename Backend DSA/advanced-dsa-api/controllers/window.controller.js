@@ -1,6 +1,4 @@
-const {
-  maxSlidingWindow
-} = require("../services/window.service");
+const { maxSlidingWindow } = require("../services/window.service");
 
 function getSlidingWindowMaximum(req, res) {
   try {
@@ -33,9 +31,7 @@ function getSlidingWindowMaximum(req, res) {
   }
 }
 
-module.exports = {
-  getSlidingWindowMaximum
-};
+module.exports = {getSlidingWindowMaximum};
 
 
 
