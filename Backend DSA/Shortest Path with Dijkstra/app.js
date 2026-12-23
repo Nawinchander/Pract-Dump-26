@@ -1,7 +1,6 @@
 const express = require("express");
 
-const pathRoutes =
-  require("./routes/path.routes");
+const pathRoutes = require("./routes/path.routes");
 
 const app = express();
 

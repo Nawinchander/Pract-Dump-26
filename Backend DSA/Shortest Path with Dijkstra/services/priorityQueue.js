@@ -1,7 +1,7 @@
 class MinHeap {
   constructor() {
     this.heap = [];
-  }
+}
 
   push(item) {
     this.heap.push(item);

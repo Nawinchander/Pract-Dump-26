@@ -14,10 +14,7 @@ function maxSlidingWindow(nums, k) {
     }
 
     // Remove smaller elements
-    while (
-      deque.length &&
-      nums[deque[deque.length - 1]] <= nums[i]
-    ) {
+    while (deque.length && nums[deque[deque.length - 1]] <= nums[i]) {
       deque.pop();
     }
 
@@ -32,9 +29,7 @@ function maxSlidingWindow(nums, k) {
   return result;
 }
 
-module.exports = {
-  maxSlidingWindow
-};
+module.exports = { maxSlidingWindow };
 
 
 

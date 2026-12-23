@@ -35,8 +35,7 @@ function shortestPath(graph, source, target) {
     for (const [neighbor, weight] of Object.entries(
       graph[currentNode]
     )) {
-      const newDistance =
-        currentDistance + weight;
+      const newDistance = currentDistance + weight;
 
       // Step 5: Relax edge
       if (newDistance < distances[neighbor]) {
@@ -51,10 +50,7 @@ function shortestPath(graph, source, target) {
 
   // No path
   if (distances[target] === Infinity) {
-    return {
-      distance: null,
-      path: []
-    };
+    return { distance: null, path: [] };
   }
 
   // Step 6: Reconstruct path
@@ -67,15 +63,10 @@ function shortestPath(graph, source, target) {
     current = previous[current];
   }
 
-  return {
-    distance: distances[target],
-    path
-  };
+  return { distance: distances[target], path };
 }
 
-module.exports = {
-  shortestPath
-};
+module.exports = { shortestPath };
 
 
 
