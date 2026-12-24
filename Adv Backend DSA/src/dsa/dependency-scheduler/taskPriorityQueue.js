@@ -21,11 +21,9 @@ class TaskPriorityQueue {
             return this.heap.pop();
         }
 
-        const highestPriority =
-            this.heap[0];
+        const highestPriority = this.heap[0];
 
-        this.heap[0] =
-            this.heap.pop();
+        this.heap[0] = this.heap.pop();
 
         this.bubbleDown();
 
@@ -34,30 +32,17 @@ class TaskPriorityQueue {
 
     bubbleUp() {
 
-        let index =
-            this.heap.length - 1;
+        let index = this.heap.length - 1;
 
         while (index > 0) {
 
-            const parent =
-                Math.floor(
-                    (index - 1) / 2
-                );
+            const parent = Math.floor((index - 1) / 2 );
 
-            if (
-                this.heap[parent].priority >=
-                this.heap[index].priority
-            ) {
+            if ( this.heap[parent].priority >= this.heap[index].priority ) {
                 break;
             }
 
-            [
-                this.heap[parent],
-                this.heap[index]
-            ] = [
-                this.heap[index],
-                this.heap[parent]
-            ];
+            [this.heap[parent],this.heap[index]] = [this.heap[index],this.heap[parent]];
 
             index = parent;
         }
@@ -69,11 +54,9 @@ class TaskPriorityQueue {
 
         while (true) {
 
-            const left =
-                index * 2 + 1;
+            const left = index * 2 + 1;
 
-            const right =
-                index * 2 + 2;
+            const right = index * 2 + 2;
 
             let largest = index;
 
@@ -81,9 +64,9 @@ class TaskPriorityQueue {
                 left < this.heap.length &&
                 this.heap[left].priority >
                 this.heap[largest].priority
-            ) {
+            ) { 
                 largest = left;
-            }
+             }
 
             if (
                 right < this.heap.length &&
@@ -97,13 +80,7 @@ class TaskPriorityQueue {
                 break;
             }
 
-            [
-                this.heap[index],
-                this.heap[largest]
-            ] = [
-                this.heap[largest],
-                this.heap[index]
-            ];
+            [ this.heap[index], this.heap[largest] ] = [ this.heap[largest], this.heap[index] ];
 
             index = largest;
         }
@@ -114,8 +91,7 @@ class TaskPriorityQueue {
     }
 }
 
-module.exports =
-    TaskPriorityQueue;
+module.exports = TaskPriorityQueue;
 
 
 

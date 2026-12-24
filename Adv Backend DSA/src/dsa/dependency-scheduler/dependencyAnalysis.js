@@ -1,8 +1,4 @@
-function findDependencyImpact(
-    tasks,
-    dependencies,
-    taskId
-) {
+function findDependencyImpact( tasks, dependencies, taskId) {
     const graph = new Map();
 
     for (const task of tasks) {
@@ -10,18 +6,10 @@ function findDependencyImpact(
     }
 
     for (const dependency of dependencies) {
-
         if (!graph.has(dependency.from)) {
-            graph.set(
-                dependency.from,
-                []
-            );
+            graph.set( dependency.from, []);
         }
-
-        graph
-            .get(dependency.from)
-            .push(dependency.to);
-    }
+        graph.get(dependency.from).push(dependency.to);}
 
     if (!graph.has(taskId)) {
         throw new Error(
@@ -39,17 +27,13 @@ function findDependencyImpact(
 
     while (queue.length > 0) {
 
-        const current =
-            queue.shift();
+        const current = queue.shift();
 
-        const children =
-            graph.get(current) || [];
+        const children = graph.get(current) || [];
 
         for (const child of children) {
 
-            if (visited.has(child)) {
-                continue;
-            }
+            if (visited.has(child)) {continue;}
 
             visited.add(child);
 
@@ -60,15 +44,11 @@ function findDependencyImpact(
     }
 
     return {
-        taskId,
-        affectedTasks,
-        affectedCount:
-            affectedTasks.length
-    };
+        taskId, affectedTasks,
+        affectedCount:affectedTasks.length };
 }
 
-module.exports =
-    findDependencyImpact;
+module.exports = findDependencyImpact;
 
 
 

@@ -16,14 +16,14 @@
 
 // Design an algorithm to convert a binary tree into a string and reconstruct it back.
 
-        1
-       / \
-      2   3
-         / \
-        4   5
+//         1
+//        / \
+//       2   3
+//          / \
+//         4   5
 
 
-"1,2,null,null,3,4,null,null,5,null,null"
+// "1,2,null,null,3,4,null,null,5,null,null"
 
 
 class TreeNode {

@@ -6,30 +6,20 @@ function analyzeDeadlines(tasks) {
   const ids = new Set();
 
   for (const task of tasks) {
-    if (
-      typeof task.id !== "string" ||
-      !task.id.trim()
-    ) {
+    if (typeof task.id !== "string" ||!task.id.trim()) {
       throw new Error("Every task must have a valid ID");
     }
 
     if (ids.has(task.id)) {
       throw new Error("Task IDs must be unique");
     }
-
     ids.add(task.id);
 
-    if (
-      !Number.isFinite(task.duration) ||
-      task.duration <= 0
-    ) {
+    if (!Number.isFinite(task.duration) || task.duration <= 0) {
       throw new Error("Duration must be a positive number");
     }
 
-    if (
-      !Number.isFinite(task.deadline) ||
-      task.deadline < 0
-    ) {
+    if (!Number.isFinite(task.deadline) || task.deadline < 0) {
       throw new Error("Deadline must be non-negative");
     }
   }
