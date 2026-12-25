@@ -7,9 +7,7 @@ describe("POST /api/routes/connectivity", () => {
       .post("/api/routes/connectivity")
       .send({
         nodes: ["A", "B", "C"],
-        edges: [
-          { source: "A", destination: "B" }
-        ],
+        edges: [{ source: "A", destination: "B" }],
         source: "A",
         destination: "B"
       });

@@ -1,29 +1,15 @@
 const mongoose = require("mongoose");
 
 const dependencyGraphSchema =
+    
     new mongoose.Schema({
-        projectId: {
-            type: Number,
-            required: true
-        },
+        projectId: { type: Number, required: true },
 
-        tasks: [
-            {
-                id: String,
-                name: String,
-                duration: Number
-            }
-        ],
+        tasks: [ { id: String, name: String, duration: Number } ],
 
-        dependencies: [
-            {
-                from: String,
-                to: String
-            }
-        ],
+        dependencies: [ { from: String, to: String }],
 
-        createdAt: {
-            type: Date, default: Date.now}
+        createdAt: { type: Date, default: Date.now }
     });
 
 module.exports = mongoose.model("DependencyGraph",dependencyGraphSchema);
