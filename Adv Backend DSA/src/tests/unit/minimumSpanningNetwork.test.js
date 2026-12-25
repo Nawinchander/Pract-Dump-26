@@ -1,6 +1,4 @@
-const {
-  minimumSpanningNetwork
-} = require("../../src/dsa/route-optimizer/minimumSpanningNetwork");
+const { minimumSpanningNetwork } = require("../../src/dsa/route-optimizer/minimumSpanningNetwork");
 
 describe("Minimum Spanning Network", () => {
   test("finds the minimum-cost network", () => {
@@ -38,6 +36,8 @@ describe("Minimum Spanning Network", () => {
     )).toThrow("non-negative");
   });
 });
+
+
 
 
 

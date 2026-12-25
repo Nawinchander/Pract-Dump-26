@@ -3,11 +3,7 @@ const floydWarshall = require("../dsa/route-optimizer/floydWarshall");
 
 async function analyzeNetwork(data) {
 
-    const result =
-        floydWarshall(
-            data.nodes,
-            data.edges
-        );
+    const result = floydWarshall( data.nodes, data.edges );
 
     const matrix = {};
 
@@ -17,17 +13,12 @@ async function analyzeNetwork(data) {
 
         for (const destination of data.nodes) {
 
-            matrix[source][destination] =
-                result
-                    .get(source)
-                    .get(destination);
+            matrix[source][destination] = result.get(source).get(destination);
         }
     }
 
-    return {
-        nodes: data.nodes,
-        matrix
-    };
+    return { nodes: data.nodes, matrix };
+
 }
 
 
@@ -52,13 +43,9 @@ const routeService = require("../services/route.service");
 
 async function reliablePath(req, res, next) {
   try {
-    const data =
-      await routeService.calculateReliablePath(req.body);
+    const data = await routeService.calculateReliablePath(req.body);
 
-    res.status(200).json({
-      success: true,
-      data
-    });
+    res.status(200).json({ success: true, data });
   } catch (error) {
     next(error);
   }

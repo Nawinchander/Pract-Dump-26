@@ -20,8 +20,7 @@ describe("MySQL Database", () => {
 
     test("should insert project", async () => {
 
-        const [result] = await pool.execute(
-                `INSERT INTO projects(name)VALUES (?)`,["DSA Test Project"]);
+        const [result] = await pool.execute(`INSERT INTO projects(name)VALUES (?)`,["DSA Test Project"]);
 
         expect(result.insertId).toBeGreaterThan(0);
     });

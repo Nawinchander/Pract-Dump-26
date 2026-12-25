@@ -23,16 +23,10 @@ const dependencyGraphSchema =
         ],
 
         createdAt: {
-            type: Date,
-            default: Date.now
-        }
+            type: Date, default: Date.now}
     });
 
-module.exports =
-    mongoose.model(
-        "DependencyGraph",
-        dependencyGraphSchema
-    );
+module.exports = mongoose.model("DependencyGraph",dependencyGraphSchema);
 
 
 
