@@ -1,0 +1,25 @@
+This set will be different from the previous problems. No repeated Word Ladder, Alien Dictionary, Dijkstra, LIS, Edit Distance, N-Queens, Sliding Window Median, Minimum Window Substring, Maximum XOR, Segment Tree, or other previously covered examples.
+
+We're moving towards problems that test advanced algorithm design, optimization, real-world engineering scenarios, and the ability to handle large inputs.
+
+I'll use JavaScript (Node.js), not TypeScrip
+
+
+
+Minimum Cost to Hire K Workers
+Hard
+ Greedy + Max Heap
+
+Practical scenario
+You're managing a software engineering team. You need to hire exactly K developers.
+
+Each developer has:
+- Quality score.
+- Minimum expected wage.
+Every developer must be paid according to the same wage-to-quality ratio, and nobody can be paid below their minimum wage.
+
+Find the minimum total hiring cost.
+
+
+
+
