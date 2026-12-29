@@ -108,12 +108,7 @@ function mincostToHireWorkers(quality, wage, k) {
     return answer;
 }
 
-console.log(
-    mincostToHireWorkers(
-        [10, 20, 5, 15],
-        [70, 50, 30, 90],
-        2
-    )
+console.log(mincostToHireWorkers( [10, 20, 5, 15], [70, 50, 30, 90], 2)
 );
 
 
