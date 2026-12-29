@@ -13,6 +13,24 @@ const schedule = [
 ];
 
 
+// Expected output:
+
+[
+    [5, 6],
+    [7, 9]
+]
+
+
+// Approach
+// 1. Flatten all employee schedules.
+// 2. Sort intervals by starting time.
+// 3. Merge overlapping working intervals.
+// 4. Find the gaps between merged intervals.
+
+// JavaScript solution
+
+
+
 
 
 
