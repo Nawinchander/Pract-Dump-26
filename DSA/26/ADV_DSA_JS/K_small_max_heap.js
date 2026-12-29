@@ -112,6 +112,20 @@ console.log(mincostToHireWorkers( [10, 20, 5, 15], [70, 50, 30, 90], 2)
 );
 
 
+// Expected:
+// 105
+
+
+// Complexity
+// - Time: \(O(n\log n)\)
+// - Space: \(O(n+k)\)
+// Interview follow-up: What happens if workers have different minimum hourly wages but the company also imposes a maximum salary budget?
+
+// You would need to introduce an additional feasibility constraint.
+
+
+
+
 
 
 
