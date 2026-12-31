@@ -30,6 +30,52 @@ const schedule = [
 // JavaScript solution
 
 
+function employeeFreeTime(schedule) {
+    const intervals = schedule.flat();
+
+    intervals.sort((a, b) => a[0] - b[0]);
+
+    const merged = [];
+
+    for (const [start, end] of intervals) {
+        if (
+            !merged.length ||
+            start > merged[merged.length - 1][1]
+        ) {
+            merged.push([start, end]);
+        } else {
+            merged[merged.length - 1][1] =
+                Math.max(
+                    merged[merged.length - 1][1],
+                    end
+                );
+        }
+    }
+
+    const freeTime = [];
+
+    for (let i = 1; i < merged.length; i++) {
+        const previousEnd = merged[i - 1][1];
+        const currentStart = merged[i][0];
+
+        if (previousEnd < currentStart) {
+            freeTime.push([
+                previousEnd,
+                currentStart
+            ]);
+        }
+    }
+
+    return freeTime;
+}
+
+console.log(employeeFreeTime([
+    [[1, 3], [6, 7]],
+    [[2, 4]],
+    [[2, 5], [9, 12]]
+]));
+
+
 
 
 
