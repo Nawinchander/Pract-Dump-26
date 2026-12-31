@@ -73,6 +73,13 @@ console.log(employeeFreeTime([ [[1, 3], [6, 7]], [[2, 4]], [[2, 5], [9, 12]]]));
 
 
 
+// Complexity
+// - Time: \(O(N\log N)\)
+// - Space: \(O(N)\)
+// Practical application: Meeting schedulers, resource availability, server maintenance windows.
+
+
+
 
 
 
