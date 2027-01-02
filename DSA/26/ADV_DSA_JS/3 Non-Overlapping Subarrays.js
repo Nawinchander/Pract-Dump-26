@@ -99,15 +99,14 @@ function maxSumOfThreeSubarrays(nums, k) {
     return answer;
 }
 
-console.log(
-    maxSumOfThreeSubarrays(
-        [1, 2, 1, 2, 6, 7, 5, 1],
-        2
-    )
+console.log( maxSumOfThreeSubarrays( [1, 2, 1, 2, 6, 7, 5, 1], 2)
 );
 
 
+// Complexity - Time: \(O(n)\) - Space: \(O(n)\)
+// Interview follow-up: How would you generalize this to select M non-overlapping subarrays instead of exactly three?
 
+// Hint: Use DP with the number of selected windows as an additional state.
 
 
 
