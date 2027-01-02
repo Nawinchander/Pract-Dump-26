@@ -31,6 +31,82 @@
 // JavaScript solution
 
 
+function maxSumOfThreeSubarrays(nums, k) {
+    const n = nums.length;
+    const windowSum = [];
+
+    let sum = 0;
+
+    for (let i = 0; i < n; i++) {
+        sum += nums[i];
+
+        if (i >= k) {
+            sum -= nums[i - k];
+        }
+
+        if (i >= k - 1) {
+            windowSum.push(sum);
+        }
+    }
+
+    const m = windowSum.length;
+
+    const left = new Array(m);
+    const right = new Array(m);
+
+    let best = 0;
+
+    for (let i = 0; i < m; i++) {
+        if (windowSum[i] > windowSum[best]) {
+            best = i;
+        }
+
+        left[i] = best;
+    }
+
+    best = m - 1;
+
+    for (let i = m - 1; i >= 0; i--) {
+        if (windowSum[i] >= windowSum[best]) {
+            best = i;
+        }
+
+        right[i] = best;
+    }
+
+    let answer = [];
+    let maxTotal = -Infinity;
+
+    for (
+        let middle = k;
+        middle < m - k;
+        middle++
+    ) {
+        const l = left[middle - k];
+        const r = right[middle + k];
+
+        const total =
+            windowSum[l] +
+            windowSum[middle] +
+            windowSum[r];
+
+        if (total > maxTotal) {
+            maxTotal = total;
+            answer = [l, middle, r];
+        }
+    }
+
+    return answer;
+}
+
+console.log(
+    maxSumOfThreeSubarrays(
+        [1, 2, 1, 2, 6, 7, 5, 1],
+        2
+    )
+);
+
+
 
 
 
